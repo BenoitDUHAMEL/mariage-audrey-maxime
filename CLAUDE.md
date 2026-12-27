@@ -1,5 +1,7 @@
 # Album de mariage d'Audrey & Maxime
 
+**L'album a déménagé dans le dépôt `audrey-et-maxime/audrey-et-maxime.github.io` : faire les changements là-bas.** Ici, `index.html` est une page de renvoi, qui transmet aussi les favoris une seule fois (`#page&favoris=ID.ID`). Ce qui suit décrit l'ancien contenu.
+
 Site statique en français, sans dépendance ni compilation. Les personnes qui demandent des changements ne sont pas forcément développeuses : répondre simplement, en français.
 
 ## Structure

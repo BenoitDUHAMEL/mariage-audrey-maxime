@@ -1,5 +1,7 @@
 # Album de mariage d'Audrey & Maxime
 
+> **L'album a déménagé.** Le site est sur https://audrey-et-maxime.github.io/ et se modifie dans [son nouveau dépôt](https://github.com/audrey-et-maxime/audrey-et-maxime.github.io). Ici, `index.html` ne fait plus que renvoyer vers la nouvelle adresse. Ne pas supprimer ce dépôt : l'ancien lien et le film Full HD en dépendent.
+
 Le site complet : 1 537 photos en 15 chapitres, 7 vidéos, diaporama, favoris et téléchargement des photos en qualité d'origine. Les invités peuvent y déposer leurs photos, rangées dans Google Drive. Rien à installer ni à compiler.
 
 ## Reprendre le site avec son compte Claude
