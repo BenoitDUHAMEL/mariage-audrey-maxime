@@ -295,10 +295,10 @@ const CHAP = [['coiffure','Coiffure'],['maquillage','Maquillage'],['habillage','
 const MOMENTS = [['Les préparatifs',['coiffure','maquillage','habillage','decouverte']],['Le grand oui',['mairie','ceremonie']],['Le cocktail',['vin','rubans','discours']],['La soirée',['entree','diner','bal','fete','gateau']],['En septembre',['parc']]];
 const FILMS = [['1818','1 min 03'],['1819','1 min 36'],['1820','8 s'],['1821','2 min 32'],['1822','2 min 03'],['1823','1 min 46'],['1824','1 min 09']];
 // À compléter à la main : identifiants Drive (la partie entre /d/ et /view du lien de la photo)
-const RETIREES = [];   // photos à ne plus montrer
+const RETIREES = ['1joY1iSHbIxOFjY9HfGxhLx7tYLhLuMx5', '1NSP5B1MGUzXqM4FkkwlCSqT70M8tjN0o'];   // photos à ne plus montrer (ces deux-là : essais du dépôt des invités)
 const EN_AVANT = [];   // photos à ajouter aux incontournables
 // Relais Google qui range les photos des invités dans le Drive (adresse en /exec). Vide : dépôt et galerie masqués.
-const DEPOT = '';
+const DEPOT = 'https://script.google.com/macros/s/AKfycbzRqzNfJTdurEWkgTcwWJCF0gyTstMeRUWoFEVuy6YEhtIqc6FUNZ6EJdZcxHTFJCvr/exec';
 if (DEPOT) MOMENTS.push(['Vos photos', ['invites', 'deposer']]); else document.body.classList.add('sans-depot');
 const titre = { ...Object.fromEntries(CHAP), invites: 'Photos des invités', deposer: 'Déposer vos photos' };
 const calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
