@@ -1,0 +1,1 @@
+ffmpeg -v error -y -i vid/$1.mov -vf scale=960:540,format=yuv420p -c:v libx264 -preset fast -crf 26 -maxrate 820k -bufsize 1640k -threads 2 -c:a aac -b:a 96k -movflags +faststart v2/$1.mp4 && echo OK $1
