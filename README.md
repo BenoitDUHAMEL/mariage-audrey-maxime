@@ -50,6 +50,7 @@ Ce dépôt est public : tout le monde peut voir et copier les photos, où figure
 | `f/` | Photos de la page d'accueil et guirlande de fleurs |
 | `t/`, `p/` | Planches de vignettes et planches de photos en grand |
 | `v/` | Vidéos |
+| `film/` | Film récapitulatif de 4 min 16 : Full HD (275 Mo, stocké avec Git LFS) et version téléphone (59 Mo) |
 | `outils/` | Ajout d'une photo, autres prises de chaque rafale, scripts d'origine |
 | `CLAUDE.md` | Consignes techniques, lues automatiquement par Claude |
 
