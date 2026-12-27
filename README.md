@@ -1,6 +1,6 @@
 # Album de mariage d'Audrey & Maxime
 
-Le site complet : 1 537 photos en 15 chapitres, 7 vidéos, diaporama et favoris. Rien à installer ni à compiler.
+Le site complet : 1 537 photos en 15 chapitres, 7 vidéos, diaporama, favoris et téléchargement des photos en qualité d'origine. Rien à installer ni à compiler.
 
 ## Reprendre le site avec son compte Claude
 
@@ -56,11 +56,11 @@ Ce dépôt est public : tout le monde peut voir et copier les photos, où figure
 | --- | --- |
 | `index.html` | Toute la page : textes, style et fonctionnement |
 | `data.json` | La liste des photos, une par ligne |
-| `f/` | Photos de la page d'accueil et guirlande de fleurs |
+| `f/` | Photos de la page d'accueil, couvertures des chapitres, fleurs et papier |
 | `t/`, `p/` | Planches de vignettes et planches de photos en grand |
 | `v/` | Vidéos |
 | `film/` | Film récapitulatif de 4 min 16 : Full HD (275 Mo, stocké avec Git LFS) et version téléphone (59 Mo) |
-| `outils/` | Ajout d'une photo, autres prises de chaque rafale, scripts d'origine |
+| `outils/` | Ajout d'une photo, couvertures des chapitres, autres prises de chaque rafale, scripts d'origine |
 | `CLAUDE.md` | Consignes techniques, lues automatiquement par Claude |
 
 Les photos originales en pleine qualité restent sur [Google Drive](https://drive.google.com/drive/folders/1YDJSVKNfwG4lyBwSxPTp5qMC6IXhxlrY).

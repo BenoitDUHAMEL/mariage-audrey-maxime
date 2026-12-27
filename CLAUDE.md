@@ -8,8 +8,9 @@ Site statique en français, sans dépendance ni compilation. Les personnes qui d
 - `data.json` : tableau JSON, un enregistrement par ligne, dans l'ordre d'affichage (chapitres dans l'ordre de `CHAP`, puis heure).
   - `c` chapitre, `n` numéro du fichier (IMG_n), `h` heure, `id` identifiant Google Drive, `s` note de qualité du tri
   - `t` vignette du chapitre (`t/NN.webp`), `f` photo en grand (`p/NNN.webp`)
-  - `x` vignette des incontournables, `a` vignette de l'aperçu d'accueil (facultatifs, dans `t/`)
+  - `x` vignette des incontournables (facultatif, dans `t/`) ; `a` ancienne vignette d'aperçu, que la page n'affiche plus
   - `t`, `f`, `x` et `a` décrivent un morceau de planche : `[planche, x, y, largeur, hauteur, largeur planche, hauteur planche]`
+- `f/` : photos de l'accueil (`h1` à `h8`), couvertures des chapitres (`c-CHAPITRE.webp`), prairie de fleurs (`pre.webp`), grain du papier (`papier.webp`).
 - Les images sont des planches de plusieurs photos, affichées par `background-position`. Ne pas renommer, recadrer ni recompresser une planche sans mettre à jour toutes ses coordonnées.
 
 ## Demandes courantes
@@ -20,19 +21,21 @@ Un lien `https://drive.google.com/file/d/ID/view` désigne la photo dont `id` va
 - **La mettre dans les incontournables** : ajouter son `id` à `EN_AVANT`. L'en sortir : supprimer son champ `x`.
 - **Proposer une autre prise du même moment** : `outils/rafales.json` associe chaque photo gardée aux autres prises de sa rafale. Donner les liens Drive, puis ajouter celle choisie et mettre l'ancienne dans `RETIREES`.
 - **Ajouter une photo** : `pip install pillow`, puis `python3 outils/ajouter_photo.py ID CHAPITRE [NUMERO]`. Il faut un accès réseau à `lh3.googleusercontent.com`, à autoriser dans l'environnement Claude s'il est bloqué. Elle apparaît dans son chapitre ; pour l'accueil, utiliser `EN_AVANT`.
-- **Titres et ordre des chapitres** : `CHAP` (identifiant, titre). Si l'ordre change, réordonner aussi `data.json`, qui commande les favoris et les incontournables. L'identifiant sert d'adresse (`#mairie`) : ne pas le changer.
+- **Titres et ordre des chapitres** : `CHAP` (identifiant, titre). Si l'ordre change, réordonner aussi `data.json`, qui commande les favoris et les incontournables. Le menu range les chapitres par moment dans `MOMENTS`. L'identifiant sert d'adresse (`#mairie`) : ne pas le changer.
+- **Couverture d'un chapitre** : changer son numéro de photo dans `COUV` de `outils/couvertures.py`, puis lancer ce script (`pip install pillow`). À faire aussi si une photo retirée servait de couverture.
 - **Vidéos** : `FILMS` (nom du fichier dans `v/`, durée).
 - **Film récapitulatif** : dans `film/`, à télécharger, volontairement absent de la page. Pour l'y intégrer si on le demande, utiliser la version téléphone : GitHub Pages ne sert pas les fichiers Git LFS, donc pas la version Full HD.
-- **Photos de l'écran d'accueil** : `f/h1.webp` à `f/h8.webp`, avec leurs textes `alt`.
+- **Photos de l'écran d'accueil** : `f/h1.webp` à `f/h8.webp`, avec leurs textes `alt` : `h5`, `h4`, `h3`, `h1` et `h7` en haut de page (trois sur téléphone), `h2`, `h8` et `h6` au-dessus de « Merci ! ».
+- **Bouton « Télécharger »** : lien direct vers l'original sur Google Drive, qui doit donc rester partagé. Ne pas le remplacer par un `fetch` : Google le refuse dans les navigateurs, même si `curl` l'accepte.
 
 ## Style à garder
 
-Il reprend leur carte de remerciement : fond blanc, guirlande de fleurs des champs (`f/pre.webp`), Alex Brush pour les prénoms, Patrick Hand pour les titres, Quicksand pour le texte, bordeaux `#8a2846`. Les photos apportent la couleur. L'album ne contient que des photos en couleur et sans doublons, à la demande de la famille.
+Il reprend les pages de titre de leur film (`film/`), elles-mêmes inspirées de leur carte de remerciement : papier ivoire `#f6f2ea`, tirages à bord blanc légèrement inclinés, prairie de fleurs des champs (`f/pre.webp`), filet fin, pétales qui tombent à l'accueil. Pinyon Script pour les titres, Cormorant Garamond pour le texte (jamais sous 17 px, car il est fin). Encre `#2e3a33`, boutons sauge `#43564a`, rose `#a84a68` pour les favoris et la page ouverte. Les photos apportent la couleur. L'album ne contient que des photos en couleur et sans doublons, à la demande de la famille.
 
 ## Vérifier avant d'enregistrer
 
 1. `python3 -m json.tool data.json > /dev/null`
-2. `python3 -m http.server 8000`, puis ouvrir la page en 390 px et en 1280 px de large : accueil, un chapitre, une photo en grand, les favoris. Aucune erreur dans la console, aucun défilement horizontal.
+2. `python3 -m http.server 8000`, puis ouvrir la page en 390 px et en 1280 px de large : accueil, un chapitre, le menu des chapitres, une photo en grand et son téléchargement, les favoris. Aucune erreur dans la console, aucun défilement horizontal.
 
 Les favoris des visiteurs sont dans leur navigateur (`am-favoris`) : ne pas renommer cette clé.
 
