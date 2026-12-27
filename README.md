@@ -18,6 +18,7 @@ Puis ouvrir http://localhost:8000. Ouvrir `index.html` par double-clic ne suffit
 | `t/` | Planches de vignettes |
 | `p/` | Planches des photos en grand, 4 par planche |
 | `v/` | Vidéos et leurs images d'attente |
+| `film/` | Film récapitulatif de 4 min 16 : Full HD (275 Mo, stocké avec Git LFS) et version téléphone (59 Mo) |
 | `outils/` | Scripts utilisés pour trier les photos et fabriquer les planches |
 
 ## Modifications courantes, dans le script d'`index.html`
