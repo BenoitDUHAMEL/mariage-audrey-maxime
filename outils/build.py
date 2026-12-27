@@ -2,7 +2,7 @@ import json,os,collections
 from PIL import Image,ImageOps
 from concurrent.futures import ProcessPoolExecutor
 from chap import R,CH
-S="../site";[os.makedirs(f"{S}/{d}",exist_ok=True) for d in "tpvf"]
+S="..";[os.makedirs(f"{S}/{d}",exist_ok=True) for d in "tpvf"]
 R={k:[x for x in R[k] if not(k=='fete' and x['lum']<12.5)] for k in CH}
 def load(x):return ImageOps.exif_transpose(Image.open(f"img/{x['k']}/{x['id']}.jpg")).convert("RGB")
 def full(a):
