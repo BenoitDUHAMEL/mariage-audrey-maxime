@@ -101,6 +101,7 @@ h2{font:400 clamp(46px,4.800vw,70px)/1.12 var(--plume)}
 .rang{display:flex;gap:var(--g);margin-bottom:var(--g)}
 .ph{position:relative;flex:none;border:var(--b) solid var(--tirage);padding:0;border-radius:0;background:#e6dfd1 no-repeat;box-shadow:0 1px 2px #4a3f2a2e,0 3px 9px #4a3f2a1f;overflow:hidden;transition:translate .2s,box-shadow .2s}
 .ph.aimee::after{content:"";position:absolute;right:7px;bottom:7px;width:24px;height:23px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 30'%3E%3Cpath fill='%23a84a68' stroke='%23fff' stroke-width='2.5' d='M16 27C9 21 3 16 3 10c0-4 3-7 6.500-7C13 3 15 6 16 9c1-3 3.500-6 7-6 3.500 0 6 3 6 7 0 6-6 11-13 17z'/%3E%3C/svg%3E") 0/contain no-repeat}
+.prepare::before{content:"La photo se prépare…";position:absolute;inset:0;display:grid;place-items:center;padding:6px;text-align:center;font:italic 500 18px/1.2 var(--texte);color:var(--doux)}
 @media(hover:hover){.ph:hover{translate:0 -3px;box-shadow:0 2px 3px #4a3f2a2e,0 10px 22px #4a3f2a40}}
 .taille{display:flex;align-items:center;gap:12px;color:var(--doux)}
 input[type=range]{accent-color:var(--sauge);width:140px;height:44px}
@@ -295,7 +296,7 @@ const CHAP = [['coiffure','Coiffure'],['maquillage','Maquillage'],['habillage','
 const MOMENTS = [['Les préparatifs',['coiffure','maquillage','habillage','decouverte']],['Le grand oui',['mairie','ceremonie']],['Le cocktail',['vin','rubans','discours']],['La soirée',['entree','diner','bal','fete','gateau']],['En septembre',['parc']]];
 const FILMS = [['1818','1 min 03'],['1819','1 min 36'],['1820','8 s'],['1821','2 min 32'],['1822','2 min 03'],['1823','1 min 46'],['1824','1 min 09']];
 // À compléter à la main : identifiants Drive (la partie entre /d/ et /view du lien de la photo)
-const RETIREES = ['1joY1iSHbIxOFjY9HfGxhLx7tYLhLuMx5', '1NSP5B1MGUzXqM4FkkwlCSqT70M8tjN0o'];   // photos à ne plus montrer (ces deux-là : essais du dépôt des invités)
+const RETIREES = ['1joY1iSHbIxOFjY9HfGxhLx7tYLhLuMx5', '1NSP5B1MGUzXqM4FkkwlCSqT70M8tjN0o', '1vN5n3V4L_AtBQyYM_fl6XuaB5mimYNGB'];   // photos à ne plus montrer (ces trois-là : essais du dépôt des invités)
 const EN_AVANT = [];   // photos à ajouter aux incontournables
 // Relais Google qui range les photos des invités dans le Drive (adresse en /exec). Vide : dépôt et galerie masqués.
 const DEPOT = 'https://script.google.com/macros/s/AKfycbzRqzNfJTdurEWkgTcwWJCF0gyTstMeRUWoFEVuy6YEhtIqc6FUNZ6EJdZcxHTFJCvr/exec';
@@ -321,7 +322,7 @@ const decoupe = (e, [, x, y, w, h, W, H]) => {
 const urlT = v => v.u ? `url(${v.u})` : `url(t/${String(v[0]).padStart(2, '0')}.webp)`;
 const srcF = p => p.f.u || `p/${String(p.f[0]).padStart(3, '0')}.webp`;
 
-const veille = new IntersectionObserver(es => es.forEach(e => { const b = e.target, v = b.vig; b.style.backgroundImage = e.isIntersecting ? urlT(v) : ''; if (e.isIntersecting && v.u2) charge(v.u).then(ok => { if (!ok && b.style.backgroundImage) b.style.backgroundImage = `url(${v.u2})`; }); }), { rootMargin: '900px 0px' });
+const veille = new IntersectionObserver(es => es.forEach(e => { const b = e.target, v = b.vig; b.vue = e.isIntersecting; if (b.vue && v.u2) insister([v.u, v.u2], b, () => b.vue && b.isConnected).then(u => { if (u && b.vue) b.style.backgroundImage = `url(${u})`; }); else b.style.backgroundImage = b.vue ? urlT(v) : ''; }), { rootMargin: '900px 0px' });
 
 // Grille justifiée : chaque rang remplit la largeur sans recadrer les photos
 function grille(boite, liste, { base = 230, champ = 't' } = {}) {
@@ -410,7 +411,7 @@ const lh3 = (id, taille) => `https://lh3.googleusercontent.com/d/${encodeURIComp
 function photoInvite([id, l, h, prenom], apercu) {
   const t = [0, 0, 0, l, h, l, h], f = [...t];
   t.u = apercu || lh3(id, 'h400'); if (!apercu) t.u2 = `https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=h400`;
-  f.u = lh3(id, 'w2000');
+  f.u = lh3(id, 'w2000'); f.u2 = `https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w2000`;
   return { id, c: 'invites', prenom, t, f };
 }
 const mesure = v => new Promise(r => { const i = new Image(); i.onload = () => r([v[0], i.naturalWidth, i.naturalHeight, v[3]]); i.onerror = () => r(null); i.src = lh3(v[0], 'w300'); });
@@ -539,7 +540,7 @@ function creerFeuille() {
     await Promise.all([suite(), suite()]);
     envoiEnCours = false; veilleEcran?.release().catch(() => {}); actualiser();
     const mal = total - bonnes, merci = `Merci${qui ? ' ' + qui : ''} !`;
-    etat.textContent = !bonnes ? (motif === 'plein' ? 'Notre espace de stockage est plein. Prévenez-nous, nous ferons de la place !' : motif === 'jour' ? 'Beaucoup de photos sont arrivées aujourd’hui : réessayez demain.' : 'Les photos n’ont pas pu être envoyées. Vérifiez votre connexion, puis réessayez.') : `${merci} ${bonnes > 1 ? `Vos ${bonnes} photos sont` : 'Votre photo est'} ${attente ? 'bien arrivée' + s(bonnes) + '. Nous les mettrons en ligne très vite.' : 'en ligne.'}${mal ? ` ${mal} n’${mal > 1 ? 'ont' : 'a'} pas pu être envoyée${s(mal)}.` : ''}`;
+    etat.textContent = !bonnes ? (motif === 'plein' ? 'Notre espace de stockage est plein. Prévenez-nous, nous ferons de la place !' : motif === 'jour' ? 'Beaucoup de photos sont arrivées aujourd’hui : réessayez demain.' : 'Les photos n’ont pas pu être envoyées. Vérifiez votre connexion, puis réessayez.') : `${merci} ${bonnes > 1 ? `Vos ${bonnes} photos sont` : 'Votre photo est'} ${attente ? 'bien arrivée' + s(bonnes) + '. Mise en ligne très bientôt.' : 'en ligne. Comptez quelques minutes avant l’affichage chez tout le monde.'}${mal ? ` ${mal} n’${mal > 1 ? 'ont' : 'a'} pas pu être envoyée${s(mal)}.` : ''}`;
     if (bonnes) { barre.hidden = !mal; if (!attente) fin.append(el('a', { className: mal ? 'creux' : 'plein', href: '#invites', textContent: 'Voir les photos des invités' })); }
     if (page === 'deposer') etat.scrollIntoView({ block: 'center', behavior: calme ? 'auto' : 'smooth' }); else if (page === '') remplirInvites();
   };
@@ -570,13 +571,22 @@ $('accueil').onclick = e => { if (page === '') { e.preventDefault(); scrollTo({ 
 let liste = [], pos = 0, retour = null, minuteur = 0;
 const piste = $('piste'), lien = p => `https://drive.google.com/file/d/${p.id}/view`;
 const charge = src => { const i = new Image(); i.src = src; return i.decode().then(() => true, () => false); };
+// Juste après un dépôt, Google met une à trois minutes à préparer les images d'un invité : on réessaie, de moins en moins souvent
+async function insister(adresses, e, utile) {
+  for (let i = 0; i < 30 && utile(); i++) {
+    const u = adresses[i % adresses.length]; if (await charge(u)) { e.classList.remove('prepare'); return u; }
+    e.classList.add('prepare');
+    await new Promise(r => setTimeout(r, Math.min(1500 * (i + 1), 10000)));
+  }
+}
 function remplir() {
   [...piste.children].forEach((s, i) => {
     const pres = Math.abs(i - pos) <= 2;
     if (pres && !s.firstChild) {
       const p = liste[i], d = el('div'), f = el('i'); d.style.setProperty('--r', p.f[3] / p.f[4]);
-      const v = page === '' && p.x || p.t; decoupe(d, v); d.style.backgroundImage = urlT(v); decoupe(f, p.f); d.append(f); s.append(d);
-      charge(srcF(p)).then(() => { f.style.backgroundImage = `url(${srcF(p)})`; f.className = 'pret'; });
+      const v = page === '' && p.x || p.t; decoupe(d, v); decoupe(f, p.f); d.append(f); s.append(d);
+      if (v.u2) insister([v.u, v.u2], d, () => d.isConnected).then(u => { if (u) d.style.backgroundImage = `url(${u})`; }); else d.style.backgroundImage = urlT(v);
+      (p.f.u ? insister([p.f.u, p.f.u2], f, () => d.isConnected) : charge(srcF(p)).then(() => srcF(p))).then(u => { if (u) { f.style.backgroundImage = `url(${u})`; f.className = 'pret'; } });
     } else if (!pres && s.firstChild) s.replaceChildren();
   });
 }

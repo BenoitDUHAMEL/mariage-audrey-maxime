@@ -18,6 +18,7 @@ Tant que `DEPOT` est vide, le bouton et la galerie restent masqués.
 
 ## Au quotidien
 
+- **Délai d'affichage** : Google met une à trois minutes à préparer chaque nouvelle photo. En attendant, le site affiche « La photo se prépare… » et réessaie tout seul.
 - **Retirer une photo** : la supprimer du dossier Drive. Elle quitte le site dans les 5 minutes.
 - **En ajouter soi-même** : la glisser dans le dossier. Son GPS n'est alors pas effacé.
 - **Valider avant publication** : mettre `VALIDATION` à `true`. Les photos arrivent dans un sous-dossier « À valider » ; glisser les bonnes dans le dossier principal.
