@@ -22,6 +22,7 @@ Un lien `https://drive.google.com/file/d/ID/view` désigne la photo dont `id` va
 - **Ajouter une photo** : `pip install pillow`, puis `python3 outils/ajouter_photo.py ID CHAPITRE [NUMERO]`. Il faut un accès réseau à `lh3.googleusercontent.com`, à autoriser dans l'environnement Claude s'il est bloqué. Elle apparaît dans son chapitre ; pour l'accueil, utiliser `EN_AVANT`.
 - **Titres et ordre des chapitres** : `CHAP` (identifiant, titre). Si l'ordre change, réordonner aussi `data.json`, qui commande les favoris et les incontournables. L'identifiant sert d'adresse (`#mairie`) : ne pas le changer.
 - **Vidéos** : `FILMS` (nom du fichier dans `v/`, durée).
+- **Film récapitulatif** : dans `film/`, à télécharger, volontairement absent de la page. Pour l'y intégrer si on le demande, utiliser la version téléphone : GitHub Pages ne sert pas les fichiers Git LFS, donc pas la version Full HD.
 - **Photos de l'écran d'accueil** : `f/h1.webp` à `f/h8.webp`, avec leurs textes `alt`.
 
 ## Style à garder

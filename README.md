@@ -25,6 +25,15 @@ Sur son ordinateur, avec Claude Code installé :
     cd mariage-audrey-maxime
     claude
 
+## Récupérer le film du mariage
+
+Un film récapitulatif de 4 min 16, à télécharger et à garder. Un clic sur le lien lance le téléchargement :
+
+- [Version téléphone](https://github.com/BenoitDUHAMEL/mariage-audrey-maxime/raw/main/film/Audrey_et_Maxime_version_telephone.mp4) (59 Mo)
+- [Version Full HD](https://github.com/BenoitDUHAMEL/mariage-audrey-maxime/raw/main/film/Audrey_et_Maxime_le_film.mp4) (275 Mo), pour la télévision ou l'ordinateur
+
+Il n'est pas affiché dans l'album. Pour l'y ajouter, il suffit de le demander à Claude.
+
 ## Voir le site
 
 - **En ligne : https://benoitduhamel.github.io/mariage-audrey-maxime/**. Cette adresse suit ce dépôt : chaque changement enregistré sur la branche `main` y apparaît après quelques minutes.
