@@ -37,6 +37,7 @@ Les favoris des visiteurs sont dans leur navigateur (`am-favoris`) : ne pas reno
 
 ## À savoir
 
+- Site en ligne : https://benoitduhamel.github.io/mariage-audrey-maxime/, publié par GitHub Pages depuis `main`. Un changement sur une autre branche n'est pas visible tant qu'il n'est pas fusionné : le dire à la personne et lui proposer de le faire.
 - La page https://claude.ai/artifact/4zCdGJrqHiv3uv76gyZri5 est une copie, sans lien automatique avec ce dépôt. Seul son propriétaire peut y reporter tous les fichiers. Une version y est limitée à 256 Mo, et l'album en occupe déjà presque autant.
 - Dépôt public avec des photos d'invités et d'enfants : ne rien y ajouter de privé (adresses, numéros, noms complets).
 - Refaire tout le tri est rarement utile. Ordre des scripts, depuis `outils/` : `list`, `dl`, `an`, `best`, `emb`, `clus`, `build`, `home`, puis `videos.sh`. Il faut `requirements.txt`, ffmpeg, un accès à `drive.google.com`, `drive.usercontent.google.com` et `lh3.googleusercontent.com`, et les modèles MediaPipe `face_landmarker` (sous le nom `face.task`) et `mobilenet_v3_large` (sous le nom `emb.tflite`). `build` et `home` réécrivent les planches et `data.json`, ce qui efface les ajouts faits à la main.

@@ -27,12 +27,15 @@ Sur son ordinateur, avec Claude Code installé :
 
 ## Voir le site
 
-- En ligne : https://claude.ai/artifact/4zCdGJrqHiv3uv76gyZri5. C'est une copie : elle **ne suit pas** les changements faits dans ce dépôt.
+- **En ligne : https://benoitduhamel.github.io/mariage-audrey-maxime/**. Cette adresse suit ce dépôt : chaque changement enregistré sur la branche `main` y apparaît après quelques minutes.
+- Première version : https://claude.ai/artifact/4zCdGJrqHiv3uv76gyZri5. C'est une copie, qui **ne suit pas** les changements faits ici.
 - Chez soi : `python3 -m http.server 8000` dans le dossier, puis http://localhost:8000. Un double-clic sur `index.html` ne suffit pas.
 
-## Mettre sa version en ligne
+## Mise en ligne
 
-Tout hébergeur de site statique convient. Le plus simple ici est GitHub Pages : dans le dépôt, **Settings**, **Pages**, puis « Deploy from a branch », branche `main`, dossier `/ (root)`. Chaque changement enregistré sur `main` met alors le site à jour.
+Le site est publié par GitHub Pages depuis la branche `main`, dossier `/ (root)`. Si Claude travaille sur une autre branche ou ouvre une « pull request », il faut la fusionner dans `main` pour que le site change : on peut le demander à Claude.
+
+Avec un **Fork**, activer GitHub Pages sur sa copie : **Settings**, **Pages**, « Deploy from a branch », `main`, `/ (root)`. Elle aura sa propre adresse.
 
 ## Vie privée
 
