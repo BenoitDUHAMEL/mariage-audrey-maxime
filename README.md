@@ -1,39 +1,54 @@
 # Album de mariage d'Audrey & Maxime
 
-Site statique : 1 537 photos en 15 chapitres, 7 vidéos, diaporama et favoris. Aucune installation ni compilation.
+Le site complet : 1 537 photos en 15 chapitres, 7 vidéos, diaporama et favoris. Rien à installer ni à compiler.
 
-## Voir le site chez soi
+## Reprendre le site avec son compte Claude
 
-    python3 -m http.server 8000
+1. **Avoir un compte GitHub et l'accès au dépôt.** Accepter l'invitation de collaborateur reçue par e-mail. Sans invitation, cliquer sur **Fork** en haut de cette page : on obtient sa propre copie, à modifier librement.
+2. **Relier GitHub à Claude** sur https://claude.ai/connect-github, avec son propre compte Claude. Si Claude ne peut pas enregistrer les changements, l'application GitHub de Claude doit aussi être installée sur le dépôt, par son propriétaire, depuis cette même page.
+3. **Ouvrir https://claude.ai/code**, choisir ce dépôt et démarrer une session.
+4. **Demander ce qu'on veut**, en français, par exemple :
 
-Puis ouvrir http://localhost:8000. Ouvrir `index.html` par double-clic ne suffit pas, car la page charge `data.json`.
+> Lis CLAUDE.md, puis retire ces photos de l'album : (coller les liens)
 
-## Où se trouve quoi
+> Mets cette photo dans les incontournables : (coller le lien)
+
+> Pour cette photo, montre-moi les autres prises du même moment.
+
+> Change le titre « Le bouquet aux rubans » en « Le jeu des rubans ».
+
+**Pour désigner des photos :** sur le site, touchez le cœur des photos voulues, ouvrez Favoris, puis « Copier les liens des originaux ». Collez le tout dans Claude.
+
+Sur son ordinateur, avec Claude Code installé :
+
+    git clone https://github.com/BenoitDUHAMEL/mariage-audrey-maxime.git
+    cd mariage-audrey-maxime
+    claude
+
+## Voir le site
+
+- En ligne : https://claude.ai/artifact/4zCdGJrqHiv3uv76gyZri5. C'est une copie : elle **ne suit pas** les changements faits dans ce dépôt.
+- Chez soi : `python3 -m http.server 8000` dans le dossier, puis http://localhost:8000. Un double-clic sur `index.html` ne suffit pas.
+
+## Mettre sa version en ligne
+
+Tout hébergeur de site statique convient. Le plus simple ici est GitHub Pages : dans le dépôt, **Settings**, **Pages**, puis « Deploy from a branch », branche `main`, dossier `/ (root)`. Chaque changement enregistré sur `main` met alors le site à jour.
+
+## Vie privée
+
+Ce dépôt est public : tout le monde peut voir et copier les photos, où figurent des invités et des enfants. Pour le fermer : **Settings**, **General**, **Change visibility**. Retirer une photo de l'album ne l'efface pas du dépôt ni de son historique.
+
+## Ce qu'il y a dans le dépôt
 
 | Élément | Contenu |
 | --- | --- |
 | `index.html` | Toute la page : textes, style et fonctionnement |
-| `data.json` | Une photo par ligne : chapitre, numéro, heure, identifiant Drive, position dans les planches |
+| `data.json` | La liste des photos, une par ligne |
 | `f/` | Photos de la page d'accueil et guirlande de fleurs |
-| `t/` | Planches de vignettes |
-| `p/` | Planches des photos en grand, 4 par planche |
-| `v/` | Vidéos et leurs images d'attente |
+| `t/`, `p/` | Planches de vignettes et planches de photos en grand |
+| `v/` | Vidéos |
 | `film/` | Film récapitulatif de 4 min 16 : Full HD (275 Mo, stocké avec Git LFS) et version téléphone (59 Mo) |
-| `outils/` | Scripts utilisés pour trier les photos et fabriquer les planches |
+| `outils/` | Ajout d'une photo, autres prises de chaque rafale, scripts d'origine |
+| `CLAUDE.md` | Consignes techniques, lues automatiquement par Claude |
 
-## Modifications courantes, dans le script d'`index.html`
-
-- **Retirer une photo** : ajouter son identifiant Drive dans `RETIREES`. C'est la partie entre `/d/` et `/view` du lien « Original ». La photo n'est plus affichée, mais elle reste dans sa planche et dans `data.json`.
-- **L'ajouter aux incontournables** : même identifiant, dans `EN_AVANT`.
-- **Renommer un chapitre ou changer l'ordre** : tableau `CHAP`.
-- **Retrouver plusieurs photos d'un coup** : les mettre en favoris sur le site, puis « Copier les liens des originaux ».
-
-## Mettre en ligne
-
-N'importe quel hébergeur de site statique convient : il suffit d'y déposer le contenu du dossier. Le site montre beaucoup d'invités et des enfants : penser à leur accord avant de le rendre public.
-
-## Comment les photos ont été choisies
-
-Le Drive contient 6 840 photos. Une seule version couleur est gardée par cliché, puis une seule photo par rafale, choisie automatiquement (netteté, yeux ouverts, sourires). Les originaux restent sur Google Drive.
-
-Les scripts d'`outils/` sont fournis pour référence. Ordre : `list`, `dl`, `an`, choix d'une version par cliché (étape faite à la main, non incluse), `emb`, `clus`, `build`, `home`.
+Les photos originales en pleine qualité restent sur [Google Drive](https://drive.google.com/drive/folders/1YDJSVKNfwG4lyBwSxPTp5qMC6IXhxlrY).

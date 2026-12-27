@@ -1,0 +1,42 @@
+# Album de mariage d'Audrey & Maxime
+
+Site statique en français, sans dépendance ni compilation. Les personnes qui demandent des changements ne sont pas forcément développeuses : répondre simplement, en français.
+
+## Structure
+
+- `index.html` : HTML, `<style>` et `<script>` dans un seul fichier. Pas d'autre fichier de code.
+- `data.json` : tableau JSON, un enregistrement par ligne, dans l'ordre d'affichage (chapitres dans l'ordre de `CHAP`, puis heure).
+  - `c` chapitre, `n` numéro du fichier (IMG_n), `h` heure, `id` identifiant Google Drive, `s` note de qualité du tri
+  - `t` vignette du chapitre (`t/NN.webp`), `f` photo en grand (`p/NNN.webp`)
+  - `x` vignette des incontournables, `a` vignette de l'aperçu d'accueil (facultatifs, dans `t/`)
+  - `t`, `f`, `x` et `a` décrivent un morceau de planche : `[planche, x, y, largeur, hauteur, largeur planche, hauteur planche]`
+- Les images sont des planches de plusieurs photos, affichées par `background-position`. Ne pas renommer, recadrer ni recompresser une planche sans mettre à jour toutes ses coordonnées.
+
+## Demandes courantes
+
+Un lien `https://drive.google.com/file/d/ID/view` désigne la photo dont `id` vaut `ID`.
+
+- **Retirer une photo** : ajouter son `id` à `RETIREES` dans `index.html`. Elle reste dans les fichiers. Pour l'effacer vraiment (demande d'un invité, par exemple), il faut aussi masquer sa zone dans les planches citées par `t`, `f`, `x` et `a`, supprimer sa ligne de `data.json`, vérifier les photos de `f/`, et prévenir qu'elle reste dans l'historique git.
+- **La mettre dans les incontournables** : ajouter son `id` à `EN_AVANT`. L'en sortir : supprimer son champ `x`.
+- **Proposer une autre prise du même moment** : `outils/rafales.json` associe chaque photo gardée aux autres prises de sa rafale. Donner les liens Drive, puis ajouter celle choisie et mettre l'ancienne dans `RETIREES`.
+- **Ajouter une photo** : `pip install pillow`, puis `python3 outils/ajouter_photo.py ID CHAPITRE [NUMERO]`. Il faut un accès réseau à `lh3.googleusercontent.com`, à autoriser dans l'environnement Claude s'il est bloqué. Elle apparaît dans son chapitre ; pour l'accueil, utiliser `EN_AVANT`.
+- **Titres et ordre des chapitres** : `CHAP` (identifiant, titre). Si l'ordre change, réordonner aussi `data.json`, qui commande les favoris et les incontournables. L'identifiant sert d'adresse (`#mairie`) : ne pas le changer.
+- **Vidéos** : `FILMS` (nom du fichier dans `v/`, durée).
+- **Photos de l'écran d'accueil** : `f/h1.webp` à `f/h8.webp`, avec leurs textes `alt`.
+
+## Style à garder
+
+Il reprend leur carte de remerciement : fond blanc, guirlande de fleurs des champs (`f/pre.webp`), Alex Brush pour les prénoms, Patrick Hand pour les titres, Quicksand pour le texte, bordeaux `#8a2846`. Les photos apportent la couleur. L'album ne contient que des photos en couleur et sans doublons, à la demande de la famille.
+
+## Vérifier avant d'enregistrer
+
+1. `python3 -m json.tool data.json > /dev/null`
+2. `python3 -m http.server 8000`, puis ouvrir la page en 390 px et en 1280 px de large : accueil, un chapitre, une photo en grand, les favoris. Aucune erreur dans la console, aucun défilement horizontal.
+
+Les favoris des visiteurs sont dans leur navigateur (`am-favoris`) : ne pas renommer cette clé.
+
+## À savoir
+
+- La page https://claude.ai/artifact/4zCdGJrqHiv3uv76gyZri5 est une copie, sans lien automatique avec ce dépôt. Seul son propriétaire peut y reporter tous les fichiers. Une version y est limitée à 256 Mo, et l'album en occupe déjà presque autant.
+- Dépôt public avec des photos d'invités et d'enfants : ne rien y ajouter de privé (adresses, numéros, noms complets).
+- Refaire tout le tri est rarement utile. Ordre des scripts, depuis `outils/` : `list`, `dl`, `an`, `best`, `emb`, `clus`, `build`, `home`, puis `videos.sh`. Il faut `requirements.txt`, ffmpeg, un accès à `drive.google.com`, `drive.usercontent.google.com` et `lh3.googleusercontent.com`, et les modèles MediaPipe `face_landmarker` (sous le nom `face.task`) et `mobilenet_v3_large` (sous le nom `emb.tflite`). `build` et `home` réécrivent les planches et `data.json`, ce qui efface les ajouts faits à la main.

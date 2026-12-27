@@ -28,8 +28,8 @@ for k in CH:
         if x['id'] in X:d['x']=X[x['id']]
         if x['id'] in A:d['a']=A[x['id']]
         out.append(d)
-open("../site/data.json","w").write("[\n"+",\n".join(json.dumps(d,separators=(",",":")) for d in out)+"\n]")
+open("../data.json","w").write("[\n"+",\n".join(json.dumps(d,separators=(",",":")) for d in out)+"\n]")
 print(len(out))
 H=[('parc',2419,700,900),('parc',6445,700,800),('mairie',50,900,900),('rubans',2543,700,900),('ceremonie',691,900,700),('vin',2309,900,700),('bal',3884,900,700),('vin',2440,900,700)]
 for j,(k,num,w,h) in enumerate(H,1):
-    x=[x for x in R[k] if x['num']==num][0];q=load(x);q.thumbnail((1200,1200),Image.LANCZOS);q.save(f"../site/f/h{j}.webp",quality=80)
+    x=[x for x in R[k] if x['num']==num][0];q=load(x);q.thumbnail((1200,1200),Image.LANCZOS);q.save(f"../f/h{j}.webp",quality=80)
